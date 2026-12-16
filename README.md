@@ -3,7 +3,7 @@
 論文ページを開いてアイコンを押すと、スライド用の短い引用（タイトルなし）を作ってコピーします。
 
 ```
-Hiroshi Tsugawa et al. Nat Methods 2015, 12, 523–526.
+Taisei Naobayashi et al. Nat Methods 2015, 12, 523–526.
 ```
 
 ## インストール
