@@ -1,41 +1,29 @@
 'use strict';
-// Toolbar icon: single click opens the popup, double click copies the citation directly.
+// Toolbar icon double click: the first click opens the popup and the second click closes it again.
+// A popup that closes within DOUBLE_CLICK_MS of opening is therefore taken as a double click,
+// and the citation is copied directly.
 
 importScripts('format.js', 'extract.js');
 
-const DOUBLE_CLICK_MS = 350;
-let pending = null;   // { tabId, timer } for a click that may become a double click
+const DOUBLE_CLICK_MS = 600;
 
-chrome.action.onClicked.addListener(tab => {
-  if (pending && pending.tabId === tab.id) {
-    clearTimeout(pending.timer);
-    pending = null;
-    copyCitation(tab);
-    return;
-  }
-  if (pending) clearTimeout(pending.timer);
-  const p = { tabId: tab.id };
-  p.timer = setTimeout(() => {
-    if (pending === p) pending = null;
-    openPopup(tab);
-  }, DOUBLE_CLICK_MS);
-  pending = p;
+chrome.runtime.onConnect.addListener(port => {
+  if (port.name !== 'popup') return;
+  const openedAt = Date.now();
+  let tabId = null;
+  port.onMessage.addListener(msg => { if (msg && msg.tabId) tabId = msg.tabId; });
+  port.onDisconnect.addListener(async () => {
+    if (Date.now() - openedAt > DOUBLE_CLICK_MS) return;
+    const tab = tabId
+      ? await chrome.tabs.get(tabId).catch(() => null)
+      : (await chrome.tabs.query({ active: true, lastFocusedWindow: true }))[0];
+    if (tab) copyCitation(tab);
+  });
 });
 
 chrome.commands.onCommand.addListener((command, tab) => {
   if (command === 'copy-citation' && tab) copyCitation(tab);
 });
-
-async function openPopup(tab) {
-  try {
-    await chrome.action.openPopup({ windowId: tab.windowId });
-  } catch (e) {
-    // Older Chrome or an unfocused window: show the same UI in a small window.
-    await chrome.windows.create({
-      url: `popup.html?tab=${tab.id}`, type: 'popup', width: 460, height: 560, focused: true
-    });
-  }
-}
 
 async function copyCitation(tab) {
   setBadge(tab.id, '…', '#6e7781', 0);

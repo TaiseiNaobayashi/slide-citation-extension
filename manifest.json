@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Slide Citation",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "論文ページから、スライド用の短い引用（タイトルなし）を作ってコピーします。",
   "action": {
+    "default_popup": "popup.html",
     "default_title": "クリック: 引用ポップアップ / ダブルクリック: そのままコピー",
     "default_icon": {
       "16": "icons/icon16.png",

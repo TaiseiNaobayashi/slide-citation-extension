@@ -1,5 +1,8 @@
 'use strict';
 
+// Connect first thing: if the popup is closed again right away (second click of a double click),
+// the background script sees the disconnect and copies the citation directly.
+const bgPort = chrome.runtime.connect({ name: 'popup' });
 
 const $ = id => document.getElementById(id);
 const fields = [...document.querySelectorAll('[data-key]')];
@@ -85,11 +88,8 @@ async function init() {
   for (const [k, label] of Object.entries(SC.NAME_FORMATS)) nf.add(new Option(label, k));
   nf.value = settings.nameFormat in SC.NAME_FORMATS ? settings.nameFormat : SC.DEFAULTS.nameFormat;
 
-  // Opened as a window (fallback when the toolbar popup can't be opened): the target tab comes in ?tab=.
-  const tabParam = parseInt(new URLSearchParams(location.search).get('tab'), 10);
-  const tab = tabParam
-    ? await chrome.tabs.get(tabParam).catch(() => null)
-    : (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (tab) bgPort.postMessage({ tabId: tab.id });
   let meta = { url: tab && tab.url };
   try {
     const [res] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: extractFromPage });
