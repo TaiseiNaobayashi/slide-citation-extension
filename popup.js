@@ -156,6 +156,16 @@ async function init() {
 $('copyRich').addEventListener('click', () => copy(true));
 $('copyPlain').addEventListener('click', () => copy(false));
 
+// Double-click the preview to copy with formatting.
+const preview = $('preview');
+preview.addEventListener('mousedown', e => { if (e.detail > 1) e.preventDefault(); }); // no word selection on double-click
+preview.addEventListener('dblclick', async () => {
+  if (!output.text || preview.classList.contains('empty')) return;
+  await copy(true);
+  preview.classList.add('flash');
+  setTimeout(() => preview.classList.remove('flash'), 500);
+});
+
 $('preset').addEventListener('change', e => {
   settings.preset = e.target.value;
   chrome.storage.sync.set({ preset: settings.preset });

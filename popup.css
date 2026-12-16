@@ -36,7 +36,10 @@ body {
   user-select: text;
   word-break: break-word;
 }
-.preview.empty { color: var(--muted); font-family: inherit; font-size: 13px; }
+.preview { cursor: copy; transition: background-color .3s, border-color .3s; }
+.preview.empty { color: var(--muted); font-family: inherit; font-size: 13px; cursor: default; }
+.preview.flash { background: #dafbe1; border-color: var(--ok); }
+.dbl-hint { color: var(--muted); font-size: 11px; text-align: right; margin-top: 2px; }
 .row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 .buttons button { flex: 1; }
 .lbl { color: var(--muted); white-space: nowrap; min-width: 48px; }
