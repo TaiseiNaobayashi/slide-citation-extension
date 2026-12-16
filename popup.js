@@ -134,6 +134,9 @@ async function init() {
   const sel = $('preset');
   for (const [k, p] of Object.entries(SC.PRESETS)) sel.add(new Option(p.label, k));
   sel.value = settings.preset;
+  const nf = $('nameFormat');
+  for (const [k, label] of Object.entries(SC.NAME_FORMATS)) nf.add(new Option(label, k));
+  nf.value = settings.nameFormat in SC.NAME_FORMATS ? settings.nameFormat : SC.DEFAULTS.nameFormat;
 
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   let meta = { url: tab && tab.url };
@@ -169,6 +172,13 @@ preview.addEventListener('dblclick', async () => {
 $('preset').addEventListener('change', e => {
   settings.preset = e.target.value;
   chrome.storage.sync.set({ preset: settings.preset });
+  update();
+});
+
+$('nameFormat').addEventListener('change', e => {
+  settings.nameFormat = e.target.value;
+  chrome.storage.sync.set({ nameFormat: settings.nameFormat });
+  delete overrides.author;   // re-format the author from the data
   update();
 });
 

@@ -52,6 +52,7 @@ async function init() {
 
   const sel = $('preset');
   for (const [k, p] of Object.entries(SC.PRESETS)) sel.add(new Option(p.label, k));
+  for (const [k, label] of Object.entries(SC.NAME_FORMATS)) $('nameFormat').add(new Option(label, k));
   for (const k of KEYS) writeField(k, settings[k]);
 
   const tbl = $('phTable');

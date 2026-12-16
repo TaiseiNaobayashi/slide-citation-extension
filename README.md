@@ -3,7 +3,7 @@
 論文ページを開いてアイコンを押すと、スライド用の短い引用（タイトルなし）を作ってコピーします。
 
 ```
-Smith et al. J. Am. Chem. Soc. 2024, 146, 1234–1240.
+Hiroshi Tsugawa et al. Nat Methods 2015, 12, 523–526.
 ```
 
 ## インストール
@@ -40,4 +40,4 @@ Smith et al. J. Am. Chem. Soc. 2024, 146, 1234–1240.
 
 カスタムテンプレートの書き方: `{author}` `{journal}` `{year}` `{volume}` `{issue}` `{pages}` `{first_page}` `{doi}` などを差し込み、`*斜体*`、`**太字**`、`[, {volume}]` のように `[ ]` で囲むと値が空のときその部分ごと省略されます。
 
-著者名の形式（Smith / Smith, J. A. / Smith JA / J. A. Smith）、何名から et al. にするか、et al. の斜体、略称の有無、ページ範囲か最初のページのみか、書式付きコピーのフォント、開いたら自動コピー、は設定画面で変えられます。
+著者名の形式（Hiroshi Tsugawa / Tsugawa, Hiroshi / Tsugawa / Tsugawa, H. / Tsugawa H / H. Tsugawa。ポップアップでも切り替え可）、何名から et al. にするか、et al. の斜体、略称の有無、ページ範囲か最初のページのみか、書式付きコピーのフォント、開いたら自動コピー、は設定画面で変えられます。

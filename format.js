@@ -5,7 +5,7 @@
   const DEFAULTS = {
     preset: 'acs',
     customTemplate: '{author}, *{journal}* **{year}**[, {volume}][, {pages}]',
-    nameFormat: 'last',          // last | last_initials | last_initials_nodot | initials_last
+    nameFormat: 'full',          // see NAME_FORMATS
     maxAuthors: 2,               // more authors than this -> "First et al."
     andWord: '&',
     etAlItalic: false,
@@ -29,6 +29,15 @@
     doi:    { label: '短縮+DOI — Smith et al., Nature (2024) doi:…',
               template: '{author}, *{journal}* ({year})[ doi:{doi}]' },
     custom: { label: 'カスタム（設定画面で編集）', template: null }
+  };
+
+  const NAME_FORMATS = {
+    full: 'Hiroshi Tsugawa（フルネーム）',
+    full_inverted: 'Tsugawa, Hiroshi',
+    last: 'Tsugawa（姓のみ）',
+    last_initials: 'Tsugawa, H.',
+    last_initials_nodot: 'Tsugawa H',
+    initials_last: 'H. Tsugawa'
   };
 
   const PLACEHOLDERS = {
@@ -112,7 +121,10 @@
   function formatName(a, fmt) {
     const fam = a.family || a.name || '';
     if (!a.given || fmt === 'last') return fam;
+    const cjk = /[぀-ヿ一-鿿]/.test(fam + a.given);
     switch (fmt) {
+      case 'full': return cjk ? `${fam}${a.given}` : `${a.given} ${fam}`;
+      case 'full_inverted': return cjk ? `${fam}${a.given}` : `${fam}, ${a.given}`;
       case 'last_initials': return `${fam}, ${initials(a.given, true)}`;
       case 'last_initials_nodot': return `${fam} ${initials(a.given, false)}`;
       case 'initials_last': return `${initials(a.given, true)} ${fam}`;
@@ -130,7 +142,7 @@
         html: `${esc(names[0])} ${s.etAlItalic ? '<i>et al.</i>' : 'et al.'}`
       };
     }
-    const sep = s.nameFormat === 'last_initials' ? '; ' : ', ';
+    const sep = s.nameFormat === 'last_initials' || s.nameFormat === 'full_inverted' ? '; ' : ', ';
     const conj = (s.andWord || '&').trim();
     let t;
     if (names.length === 1) t = names[0];
@@ -288,7 +300,7 @@
   }
 
   const api = {
-    DEFAULTS, PRESETS, PLACEHOLDERS, SAMPLE,
+    DEFAULTS, PRESETS, NAME_FORMATS, PLACEHOLDERS, SAMPLE,
     normalizeDoi, yearOf, parseName, formatAuthors, buildValues, templateFor, render,
     fromMeta, parseCrossref, fetchCrossref, merge, hasData
   };
