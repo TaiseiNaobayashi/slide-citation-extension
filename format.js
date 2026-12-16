@@ -32,12 +32,12 @@
   };
 
   const NAME_FORMATS = {
-    full: 'Hiroshi Tsugawa（フルネーム）',
-    full_inverted: 'Tsugawa, Hiroshi',
-    last: 'Tsugawa（姓のみ）',
-    last_initials: 'Tsugawa, H.',
-    last_initials_nodot: 'Tsugawa H',
-    initials_last: 'H. Tsugawa'
+    full: 'Taisei Naobayashi（フルネーム）',
+    full_inverted: 'Naobayashi, Taisei',
+    last: 'Naobayashi（姓のみ）',
+    last_initials: 'Naobayashi, T.',
+    last_initials_nodot: 'Naobayashi T',
+    initials_last: 'T. Naobayashi'
   };
 
   const PLACEHOLDERS = {
