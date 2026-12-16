@@ -1,11 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Slide Citation",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "論文ページから、スライド用の短い引用（タイトルなし）を作ってコピーします。",
   "action": {
-    "default_popup": "popup.html",
-    "default_title": "スライド用の引用をコピー",
+    "default_title": "クリック: 引用ポップアップ / ダブルクリック: そのままコピー",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -18,13 +17,32 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
+  "background": {
+    "service_worker": "background.js"
+  },
   "options_page": "options.html",
-  "permissions": ["activeTab", "scripting", "storage", "clipboardWrite"],
-  "host_permissions": ["https://api.crossref.org/*"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "clipboardWrite",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "https://api.crossref.org/*"
+  ],
   "commands": {
     "_execute_action": {
-      "suggested_key": { "default": "Alt+Shift+C" },
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
       "description": "引用ポップアップを開く"
+    },
+    "copy-citation": {
+      "suggested_key": {
+        "default": "Alt+Shift+X"
+      },
+      "description": "引用をそのままコピー"
     }
   }
 }
