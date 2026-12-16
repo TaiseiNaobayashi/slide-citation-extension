@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>Slide Citation</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="title" class="title" title=""></div>
+
+  <div id="preview" class="preview" aria-live="polite"></div>
+
+  <div class="row buttons">
+    <button id="copyRich" class="primary" title="斜体・太字つき（PowerPoint などに貼り付け）">書式付きでコピー</button>
+    <button id="copyPlain" title="プレーンテキスト">テキストでコピー</button>
+  </div>
+
+  <label class="row">
+    <span class="lbl">スタイル</span>
+    <select id="preset"></select>
+  </label>
+
+  <details id="editBox">
+    <summary>内容を修正</summary>
+    <div class="grid">
+      <label>著者<input data-key="author"></label>
+      <label>雑誌<input data-key="journal" title="略称を使う設定のとき、ここでの修正は雑誌ごとに記憶されます"></label>
+      <label>年<input data-key="year"></label>
+      <label>巻<input data-key="volume"></label>
+      <label>号<input data-key="issue"></label>
+      <label>ページ<input data-key="pages"></label>
+    </div>
+    <button id="resetEdits" class="small">修正を元に戻す</button>
+  </details>
+
+  <div class="row doi">
+    <span class="lbl">DOI</span>
+    <input id="doi" placeholder="10.xxxx/… または URL">
+    <button id="lookup" class="small">取得</button>
+  </div>
+
+  <div class="footer">
+    <span id="status"></span>
+    <a href="#" id="openOptions">設定</a>
+  </div>
+
+  <script src="format.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

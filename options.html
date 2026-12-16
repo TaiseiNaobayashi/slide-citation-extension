@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>Slide Citation — 設定</title>
+  <link rel="stylesheet" href="popup.css">
+  <style>
+    body { width: auto; max-width: 720px; margin: 24px auto; padding: 0 20px 40px; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    h2 { font-size: 14px; margin: 28px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+    .field { display: grid; grid-template-columns: 200px 1fr; gap: 12px; align-items: center; margin: 10px 0; }
+    .field > span { color: var(--muted); }
+    .check { display: flex; gap: 8px; align-items: center; margin: 8px 0; }
+    .check input { flex: none; }
+    textarea { width: 100%; font: 13px/1.5 Consolas, "Courier New", monospace; padding: 6px; border: 1px solid var(--border); border-radius: 4px; }
+    table { border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+    td { padding: 2px 10px 2px 0; vertical-align: top; }
+    code { background: var(--bg-soft); padding: 0 4px; border-radius: 3px; }
+    .hint { color: var(--muted); font-size: 12px; }
+    #saved { color: var(--ok); font-size: 12px; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Slide Citation 設定 <span id="saved"></span></h1>
+  <p class="hint">変更はすぐに保存されます。ショートカット（既定 Alt+Shift+C）は chrome://extensions/shortcuts で変更できます。</p>
+
+  <h2>プレビュー（サンプルデータ）</h2>
+  <div id="preview" class="preview"></div>
+
+  <h2>スタイル</h2>
+  <label class="field"><span>既定スタイル</span><select id="preset"></select></label>
+  <div>
+    <div class="hint" style="margin-bottom:4px">カスタムテンプレート（スタイル「カスタム」で使用）</div>
+    <textarea id="customTemplate" rows="2"></textarea>
+    <p class="hint">
+      書き方: <code>{author}</code> などの差し込み、<code>*斜体*</code>、<code>**太字**</code>、
+      <code>[, {volume}]</code> のように [ ] で囲んだ部分は中の値が空なら丸ごと省略されます。
+    </p>
+    <table id="phTable"></table>
+  </div>
+
+  <h2>著者</h2>
+  <label class="field"><span>著者名の形式</span>
+    <select id="nameFormat">
+      <option value="last">Smith（姓のみ）</option>
+      <option value="last_initials">Smith, J. A.</option>
+      <option value="last_initials_nodot">Smith JA</option>
+      <option value="initials_last">J. A. Smith</option>
+    </select>
+  </label>
+  <label class="field"><span>列挙する著者数の上限</span>
+    <input id="maxAuthors" type="number" min="1" max="10" style="max-width:80px">
+  </label>
+  <p class="hint">これより多いと「筆頭著者 et al.」になります（1 なら 2 名以上で常に et al.）。</p>
+  <label class="field"><span>2 名以上を並べるときの接続語</span><input id="andWord" style="max-width:120px"></label>
+  <label class="check"><input type="checkbox" id="etAlItalic"> 「et al.」を斜体にする</label>
+
+  <h2>雑誌名・ページ</h2>
+  <label class="check"><input type="checkbox" id="useAbbrev"> 雑誌名に略称を使う（例: J. Am. Chem. Soc.）</label>
+  <label class="field"><span>ページ</span>
+    <select id="pageMode">
+      <option value="range">範囲（1234–1240）</option>
+      <option value="first">最初のページのみ（1234）</option>
+    </select>
+  </label>
+  <label class="check"><input type="checkbox" id="useCrossref"> Crossref で不足情報を補う（DOI だけを api.crossref.org に送信）</label>
+
+  <h2>コピー</h2>
+  <label class="field"><span>書式付きコピーのフォント</span><input id="fontFamily" placeholder="空欄 = 指定なし（例: Arial）"></label>
+  <label class="check"><input type="checkbox" id="autoCopy"> ポップアップを開いたら自動でコピーする</label>
+  <label class="field"><span>自動コピーの形式</span>
+    <select id="copyRich">
+      <option value="true">書式付き</option>
+      <option value="false">テキストのみ</option>
+    </select>
+  </label>
+
+  <h2>雑誌略称の辞書</h2>
+  <p class="hint">ポップアップで雑誌名を修正すると自動で追加されます。1 行に「正式名 = 略称」。</p>
+  <textarea id="abbrMap" rows="8" placeholder="Journal of Lipid Research = J. Lipid Res."></textarea>
+
+  <script src="format.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
